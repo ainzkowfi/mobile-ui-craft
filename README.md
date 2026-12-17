@@ -70,9 +70,10 @@ A short summary — the full rules are in `SKILL.md`:
   values, no hairline borders or dividers to fake separation.
 - **Flat and calm.** Single-hue shades, 60–30–10 balance, flat surfaces
   first, soft corners, shadows only on floating top-layer UI.
-- **Thumb-friendly controls.** One primary action per screen, large tap
-  targets, bottom sheets over centered modals, floating back button at
-  the bottom-right.
+- **Thumb-friendly controls.** One primary action per screen, minimum
+  48px tap targets with safe-area insets respected, bottom sheets over
+  centered modals, floating back button at the bottom-right (clear of
+  any sticky bottom CTA bar).
 - **Snappy motion.** Around 180ms ease-out, press feedback at scale 0.97,
   entrances from 0.95–0.97 (never 0), reduced motion respected.
 - **No AI slop.** No purple gradients, emojis, glow effects, hype words,

@@ -31,6 +31,7 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
 - **OKLCH single-hue shades:** Build hierarchy from **shades of one hue** instead of multiple colors. Keep Hue (`H`) consistent and step Lightness (`L`) evenly (e.g., `H: 235°`, step `−0.103` → `0.930, 0.827, 0.724, 0.621, 0.518`).
 - **60–30–10 balance (in OKLCH):** `60%` dominant base shade, `30%` secondary surface/UI shade, `10%` accent/primary CTA shade.
 - **Dark mode elevation:** Simulate an overhead light source with lightness—base background darkest, cards/raised layers lighter, floating/top-layer UI lightest.
+- **Light mode elevation:** Invert dark-mode elevation—tinted off-white base at the same hue (`L: 0.93–0.98`), raised cards/surfaces one step lighter, floating/top-layer UI lightest, approaching pure white (`L: 1.0`).
 - **Flat first:** Default to flat surfaces. **Rarely use gradients**; when needed, keep them subtle, neutral, and lightly grainy.
 - **Semantic colors:** Blue/green (or similar) for positive/confirm/success; red (or similar) for negative/error/destructive.
 - **Shadows only on floats:** Apply soft shadows strictly to floating/top-layer elements (floating back button, bottom sheets, modals, popups, dropdowns, toasts, tooltips). Never add shadows to flat base elements behind them.
@@ -42,7 +43,8 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
   - **Medium (`16`):** internal element padding and related items in a group.
   - **Large (`32`, `64`):** separation between distinct groups and page sections.
 - **Padding ratio:** Give containers and buttons **more horizontal padding than vertical** (e.g., `8px` vertical / `16px` horizontal).
-- **No hairline borders or clutter:** Do not use hairline borders, overused dividers, or unnecessary nested containers/boxes. Separate elements with powers-of-2 spacing and subtle `OKLCH` surface shifts.
+- **Safe areas & edge insets:** Keep content at least `16px` from screen edges. Pad top and bottom layouts by the status-bar/notch inset and the gesture/home-indicator inset on top of spacing tokens; never place tap targets under system bars or inside the gesture area. Sticky bottom bars and floating buttons sit above the bottom inset, not on it.
+- **No hairline borders or clutter:** Do not use hairline borders, overused dividers, or unnecessary nested containers/boxes for layout separation—separate elements with powers-of-2 spacing and subtle `OKLCH` surface shifts. **Exception:** functional boundaries may use a `1px` border in a surface shade—input fields and visible focus indicators only. The border term in the concentric-radius formula below applies only to those bordered components; default `border = 0`.
 - **Hierarchy & order of operations:** Group elements by relationship (tighter inside, wider between). Order every screen and section by the app's exact order of operations (what the user needs to see/do first → next → last).
 - **Familiar, calm UI:** Use standard, recognizable mobile layouts (Jakob's law) with minimal clutter—no over-the-top decorative detail.
 - **Soft, concentric corners:** Avoid sharp `90°` corners. Prefer continuous-curvature **quintic superellipse (squircle)** shapes where supported (with rounded fallback). For nested elements, match curvature using:
@@ -51,7 +53,8 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
 
 ## Mobile Navigation, Controls & States
 - **Thumb reachability:** Prefer **bottom sheets** (with drag handle bars) over centered modals or top menus for actions, filters, pickers, and contextual details. Keep primary bottom actions large and thumb-friendly (Fitts's law).
-- **Floating back button:** Place page back buttons as a **floating button at the bottom-right**—just above the bottom navbar if present, on the highest layer (`z-index`) and top elevation shade.
+- **Floating back button:** Place page back buttons as a **floating button at the bottom-right**, on the highest layer (`z-index`) and top elevation shade. **Coexisting with bottom actions:** a sticky bottom CTA bar owns the bottom edge, so the back button floats above that bar with `16px` clearance (plus the bottom safe-area inset) and `16px` from the right edge—it never overlaps or replaces the primary CTA, and never stack two circular buttons in the same corner. With no CTA bar, it floats `16px` above the bottom navbar/safe area.
+- **Tap targets:** Minimum `48px × 48px` hit area for every tappable element (the glyph/icon inside may be smaller), with at least `8px` spacing between adjacent targets.
 - **Button hierarchy & spacing:** Keep **one main action per screen** (Hick's law). **Primary always goes first in line**, followed by secondary/tertiary. Size buttons generously so the label occupies roughly **half the width**.
 - **Destructive actions:** Isolate destructive buttons (e.g., Delete) away from other buttons with extra spacing and red/negative styling.
 - **Purposeful icons only:** Include icons only when they clarify function; never use decorative filler icons or icon boxes.
@@ -62,7 +65,7 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
 
 ## Motion & Animation
 - **Snappy `ease-out` timing:** Target **`~180ms`**. Use **`ease-out`** (not `linear` or `ease-in-out`) with a smooth, critically damped **spring-like settle**—no sudden stops, no bouncing.
-- **Arc trajectories:** When moving an element from point A to point B, animate along a **curved arc**, never a straight line.
+- **Arc trajectories (scoped):** Animate along a **curved arc** only for in-plane A→B positional moves—shared-element transitions, expanding cards, repositioning an element inside the screen. Edge-anchored UI (bottom sheets, drawers, toasts, bars) slides straight along its entry axis (e.g., vertically), never on an arc.
 - **All top-layer UI transitions:** Every floating button, popup, toast, modal, bottom sheet, and backdrop must animate in and out (minimum smooth fade).
 - **Press feedback:** Scale buttons from **`1` to `0.97`** on press.
 - **No `scale(0)` entrances:** Start slightly below `1` (`0.95–0.97`) + fade. **Exception:** tooltips and quick-view elements may scale from `0`.
@@ -70,9 +73,11 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
 - **Chained stagger:** Stagger multiple elements animating in one go with tight delays.
 - **Morphing:** Use shared-element / morphing transitions between related states when possible.
 - **Rolling numbers:** Animate live-modifiable numbers with a rolling/odometer effect and `tabular-nums`.
-- **Performance & accessibility:** Use `will-change: transform` (not `will-change: auto`) on animated elements, and respect `prefers-reduced-motion`.
+- **Performance & accessibility:** Use `will-change: transform` **only** on active top-layer overlays and shared-element transitions, and remove it when the animation ends—never on long lists, repeated rows, or static content. Respect `prefers-reduced-motion`.
 
 ## Behavioral UX & Onboarding
+**Scope:** The conversion-oriented rules in this section (goal gradient, reciprocity, IKEA/endowment effect, loss aversion, contrast effect) apply only to onboarding, paywalls, and empty-to-active conversion flows—never inject them into utility screens (settings, file manager, player). Smart defaults and Miller's law are general form rules and apply everywhere.
+
 - **Smart defaults:** Pre-fill forms with common choices and cut unnecessary options.
 - **Miller's law:** Break long forms and flows into short, single-step screens.
 - **Goal gradient:** Never start onboarding or progress bars at `0%`; show slight initial progress from step one.
@@ -88,7 +93,7 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
 - Hype words, fake reviews, stat banners
 - Centering everything, icon boxes, bouncing animations
 - `Inter` or `Instrument Serif`
-- Hairline borders, overused dividers, nested container bloat
+- Hairline borders as layout separation (functional `1px` borders on inputs/focus indicators only), overused dividers, nested container bloat
 - Shadows on non-floating base elements
 - Hover states on mobile apps
 - Random italics, orphan words
