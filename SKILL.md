@@ -20,7 +20,7 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
   - Scale up (`×1.5`): `16` → `24` (subheading) → `36` (headline).
   - Scale down (`÷1.2`): `16` → `13` (caption/metadata) → `11` (compact metadata only).
 - **Line height:** Headlines `110%` (`1.1`), subheadings `130%` (`1.3`), body `160%` (`1.6`).
-- **Fonts:** Never use `Inter` or `Instrument Serif`.
+- **Fonts:** Never use `Instrument Serif`.
 - **No eyebrows:** Never place text eyebrows, tiny ALL CAPS labels, or pill badges above headings.
 - **Heading spacing & hierarchy:** Do not skip heading levels (`h1 → h2 → h3`). Always put **more space above a heading than below it**.
 - **Wrapping & alignment:** Never leave a single orphan word alone on a new line (`text-wrap: balance` on headings/short text, `text-wrap: pretty` on body). **Left-align** long paragraphs; never center or justify them.
@@ -92,7 +92,7 @@ Mobile-first frontend rules focused on calm visual craft, thumb reachability, sn
 - Text eyebrows, tiny ALL CAPS, pill badges above headlines, unnecessary tags/pills, pill corners
 - Hype words, fake reviews, stat banners
 - Centering everything, icon boxes, bouncing animations
-- `Inter` or `Instrument Serif`
+- `Instrument Serif`
 - Hairline borders as layout separation (functional `1px` borders on inputs/focus indicators only), overused dividers, nested container bloat
 - Shadows on non-floating base elements
 - Hover states on mobile apps
